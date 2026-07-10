@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.ENTApp" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">#00695C</item>
+        <item name="colorPrimaryDark">#004D40</item>
+        <item name="colorAccent">#FF6F00</item>
+        <item name="android:windowBackground">#EDF1F5</item>
+    </style>
+</resources>

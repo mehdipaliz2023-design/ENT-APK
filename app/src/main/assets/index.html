@@ -1,0 +1,2509 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شرح حال هوشمند ENT | فیزیوپاتولوژی</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00695C;
+            --primary-dark: #004D40;
+            --primary-light: #00897B;
+            --primary-soft: #e0f2f0;
+            --secondary: #FF6F00;
+            --surface: #FFFFFF;
+            --surface2: #F8FAFB;
+            --bg: #EDF1F5;
+            --on-primary: #FFFFFF;
+            --on-surface: #1A1C1E;
+            --on-surface-variant: #44474E;
+            --outline: #C4C7CC;
+            --error: #BA1A1A;
+            --success: #2E7D32;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 8px 28px rgba(0, 0, 0, 0.14), 0 4px 10px rgba(0, 0, 0, 0.08);
+            --shadow-xl: 0 16px 40px rgba(0, 0, 0, 0.18), 0 6px 16px rgba(0, 0, 0, 0.1);
+            --shadow-glow: 0 0 25px rgba(0,105,92,0.25);
+            --radius-sm: 10px;
+            --radius: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 26px;
+            --transition: 0.28s cubic-bezier(0.2, 0.0, 0.0, 1.0);
+            --transition-bounce: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --font: 'Vazirmatn', Tahoma, sans-serif;
+            --app-bar-height: 60px;
+            --bottom-nav-height: 64px;
+            --glass-bg: rgba(255,255,255,0.7);
+            --glass-border: 1px solid rgba(255,255,255,0.5);
+            --glass-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            --glass-blur: blur(12px);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(0,137,123,0.04) 0%, transparent 50%),
+                radial-gradient(circle at 90% 60%, rgba(0,105,92,0.05) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(0,77,64,0.04) 0%, transparent 50%);
+            min-height: 100vh;
+            min-height: 100dvh;
+            color: var(--on-surface);
+            line-height: 1.85;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: calc(var(--app-bar-height) + 16px);
+            padding-bottom: calc(var(--bottom-nav-height) + 24px);
+            padding-left: 0;
+            padding-right: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            position: relative;
+            transition: background 0.4s, color 0.3s;
+        }
+
+        /* ==================== CANVAS PARTICLES BACKGROUND ==================== */
+        #particlesCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.7;
+        }
+
+        /* ==================== SPLASH SCREEN ==================== */
+        #splashScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 9999;
+            background: linear-gradient(160deg, #004D40 0%, #00695C 40%, #00897B 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.55s cubic-bezier(0.4, 0.0, 0.6, 1.0),
+                visibility 0.55s cubic-bezier(0.4, 0.0, 0.6, 1.0);
+            pointer-events: all;
+        }
+        #splashScreen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        #splashScreen .splash-icon {
+            font-size: 80px;
+            animation: splashPulse 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+            filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.3));
+        }
+        #splashScreen .splash-title {
+            color: #FFFFFF;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-top: 16px;
+            letter-spacing: -0.2px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        }
+        #splashScreen .splash-subtitle {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.95rem;
+            font-weight: 400;
+            margin-top: 6px;
+            letter-spacing: 0.2px;
+        }
+        #splashScreen .splash-loader {
+            width: 40px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            margin-top: 28px;
+            overflow: hidden;
+            position: relative;
+        }
+        #splashScreen .splash-loader::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #FFFFFF;
+            border-radius: 4px;
+            animation: splashLoading 1.6s ease-in-out infinite;
+        }
+        @keyframes splashPulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.12);
+            }
+        }
+        @keyframes splashLoading {
+            0% {
+                left: -100%;
+            }
+            60% {
+                left: 100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        /* ==================== APP BAR ==================== */
+        .app-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: var(--app-bar-height);
+            background: var(--primary-dark);
+            background: linear-gradient(135deg, #004D40 0%, #00695C 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            box-shadow: var(--shadow-md), 0 2px 15px rgba(0,0,0,0.15);
+            gap: 10px;
+            transition: all 0.35s cubic-bezier(0.2,0,0,1);
+            backdrop-filter: blur(6px);
+        }
+        .app-bar.scrolled {
+            box-shadow: var(--shadow-lg), 0 4px 20px rgba(0,0,0,0.2);
+            background: rgba(0,60,47,0.92);
+            backdrop-filter: blur(16px);
+            height: 54px;
+        }
+        .app-bar .app-bar-left-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .app-bar .app-bar-icon {
+            font-size: 28px;
+            flex-shrink: 0;
+            transition: transform 0.3s;
+            animation: gentleBounce 3s ease-in-out infinite;
+        }
+        @keyframes gentleBounce {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+        .app-bar .app-bar-title {
+            color: var(--on-primary);
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: -0.2px;
+            white-space: nowrap;
+            text-align: center;
+            flex: 1;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+        .app-bar .app-bar-subtitle {
+            display: none;
+        }
+        .theme-toggle-btn {
+            background: rgba(255,255,255,0.18);
+            border: 1px solid rgba(255,255,255,0.25);
+            color: #fff;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            backdrop-filter: blur(4px);
+            flex-shrink: 0;
+        }
+        .theme-toggle-btn:active {
+            transform: scale(0.9);
+            background: rgba(255,255,255,0.35);
+        }
+
+        /* ==================== LIVE SYMPTOM COUNTER ==================== */
+        #liveCounter {
+            position: fixed;
+            top: calc(var(--app-bar-height) + 8px);
+            right: 16px;
+            z-index: 1001;
+            background: var(--primary);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            opacity: 0;
+            transform: translateY(-12px);
+            pointer-events: none;
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(8px);
+            background: rgba(0,105,92,0.9);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        #liveCounter.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #liveCounter .counter-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #fff;
+            animation: pulse-dot 1.4s infinite;
+        }
+        @keyframes pulse-dot {
+            0%,100%{ opacity:1; transform:scale(1); }
+            50%{ opacity:0.6; transform:scale(1.5); }
+        }
+
+        /* ==================== MAIN CONTAINER ==================== */
+        .main-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 8px 14px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            transition: opacity 0.3s ease, filter 0.3s ease;
+        }
+        .main-container.faded {
+            opacity: 0.25;
+            filter: blur(6px);
+            pointer-events: none;
+        }
+
+        /* ==================== HOME SCREEN / FORM PANELS ==================== */
+        #homeScreen {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        #homeScreen.hidden {
+            display: none;
+        }
+
+        .panel {
+            background: var(--surface);
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--glass-shadow), var(--shadow-sm);
+            overflow: hidden;
+            transition: all var(--transition), box-shadow 0.4s;
+            border: var(--glass-border);
+            position: relative;
+        }
+        .panel:hover {
+            box-shadow: var(--glass-shadow), var(--shadow-lg);
+            border-color: rgba(0,137,123,0.25);
+        }
+        .panel:active {
+            transform: scale(0.995);
+        }
+        .panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-light), transparent);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        .panel:not(.collapsed)::before {
+            opacity: 0.7;
+        }
+        .panel-header {
+            padding: 14px 18px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--on-surface);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            user-select: none;
+            background: transparent;
+            border-bottom: 1px solid transparent;
+            transition: background 0.2s;
+            gap: 10px;
+            position: relative;
+        }
+        .panel-header:hover {
+            background: rgba(0,137,123,0.06);
+        }
+        .panel-header::after {
+            content: "▼";
+            font-size: 0.75rem;
+            transition: transform 0.35s cubic-bezier(0.2, 0.0, 0.0, 1.0);
+            color: var(--primary);
+            opacity: 0.7;
+            flex-shrink: 0;
+            background: rgba(0,137,123,0.1);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .panel.collapsed .panel-header {
+            border-bottom: none;
+        }
+        .panel.collapsed .panel-header::after {
+            transform: rotate(-90deg);
+        }
+        .panel-content {
+            padding: 14px 18px 18px;
+            transition: all 0.35s cubic-bezier(0.2, 0.0, 0.0, 1.0);
+            overflow: hidden;
+        }
+        .panel.collapsed .panel-content {
+            max-height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            opacity: 0;
+            pointer-events: none;
+            margin-top: -8px;
+        }
+        .panel:not(.collapsed) .panel-content {
+            max-height: 6000px;
+            opacity: 1;
+        }
+
+        label {
+            font-weight: 500;
+            color: var(--on-surface-variant);
+            display: block;
+            margin-bottom: 4px;
+            font-size: 0.88rem;
+            letter-spacing: -0.1px;
+            transition: color 0.2s;
+        }
+        input[type="text"]:focus + label,
+        textarea:focus + label,
+        select:focus + label {
+            color: var(--primary);
+        }
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 2px solid var(--outline);
+            border-radius: var(--radius-sm);
+            font-family: var(--font);
+            font-size: 0.92rem;
+            background: var(--surface2);
+            transition: all 0.25s;
+            margin-top: 3px;
+            margin-bottom: 12px;
+            text-align: right;
+            color: var(--on-surface);
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.04);
+            background: rgba(248,250,251,0.8);
+            backdrop-filter: blur(4px);
+        }
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 5px rgba(0, 137, 123, 0.08), inset 0 1px 2px transparent;
+            outline: none;
+            background: #fff;
+            transform: translateY(-1px);
+        }
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2300695C' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: left 14px center;
+            padding-left: 40px;
+        }
+        textarea {
+            resize: vertical;
+            line-height: 1.9;
+            min-height: 60px;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+        .col {
+            flex: 1 1 140px;
+            min-width: 120px;
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 8px 10px;
+            margin: 6px 0 10px;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.88rem;
+            background: var(--surface2);
+            background: rgba(248,250,251,0.7);
+            backdrop-filter: blur(6px);
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--outline);
+            cursor: pointer;
+            transition: all 0.25s;
+            font-weight: 450;
+            -webkit-user-select: none;
+            user-select: none;
+            position: relative;
+            overflow: hidden;
+        }
+        .checkbox-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, var(--primary-soft) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .checkbox-item:hover::after {
+            opacity: 0.5;
+        }
+        .checkbox-item:active {
+            transform: scale(0.97);
+            background: #e8f5f3;
+        }
+        .checkbox-item:has(input:checked) {
+            background: #e0f2f0;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(0, 137, 123, 0.1), inset 0 0 8px rgba(0,105,92,0.08);
+            font-weight: 500;
+        }
+        .checkbox-item:has(input:checked)::after {
+            opacity: 0.8;
+        }
+        .checkbox-item input[type="checkbox"] {
+            accent-color: var(--primary);
+            width: 20px;
+            height: 20px;
+            margin: 0;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.2s;
+        }
+        .checkbox-item input[type="checkbox"]:checked {
+            transform: scale(1.1);
+        }
+
+        .branch-btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 16px 0 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scroll-snap-type: x proximity;
+            -webkit-overflow-scrolling: touch;
+            cursor: grab;
+        }
+        .branch-btn-group:active {
+            cursor: grabbing;
+        }
+        .branch-btn-group::-webkit-scrollbar {
+            height: 3px;
+        }
+        .branch-btn-group::-webkit-scrollbar-thumb {
+            background: var(--outline);
+            border-radius: 10px;
+        }
+        .branch-btn {
+            background: var(--surface);
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(8px);
+            border: 2px solid var(--outline);
+            color: var(--on-surface-variant);
+            font-weight: 600;
+            padding: 9px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            scroll-snap-align: start;
+            font-family: var(--font);
+            box-shadow: var(--shadow-sm);
+        }
+        .branch-btn:active {
+            transform: scale(0.95);
+        }
+        .branch-btn.active {
+            background: var(--primary);
+            background: linear-gradient(135deg, #00695C, #00897B);
+            color: #fff;
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md), var(--shadow-glow);
+            transform: translateY(-2px);
+        }
+        .branch-btn:hover:not(.active) {
+            background: #e8f5f3;
+            border-color: var(--primary-light);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .branch-section {
+            display: none;
+            margin-top: 10px;
+            padding: 14px 16px;
+            background: rgba(248,250,251,0.6);
+            backdrop-filter: blur(8px);
+            border-radius: var(--radius);
+            border: 1.5px dashed var(--primary-light);
+            animation: fadeSlideIn 0.4s cubic-bezier(0.2, 0.0, 0.0, 1.0);
+        }
+        .branch-section.visible {
+            display: block;
+        }
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-subtitle {
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-bottom: 2px solid #c8e6e0;
+            padding-bottom: 6px;
+            background: linear-gradient(to left, transparent, rgba(0,105,92,0.05));
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            background: linear-gradient(135deg, #00695C 0%, #00897B 100%);
+            color: #fff;
+            padding: 15px 32px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            max-width: 380px;
+            margin: 12px auto 6px;
+            box-shadow: var(--shadow-md), 0 6px 20px rgba(0,105,92,0.3);
+            transition: all 0.3s;
+            font-family: var(--font);
+            letter-spacing: -0.1px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            z-index: 1;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .btn-primary:hover::before {
+            opacity: 1;
+        }
+        .btn-primary:active {
+            transform: scale(0.95);
+            box-shadow: var(--shadow-sm);
+            background: var(--primary-dark);
+        }
+        .btn-primary:hover {
+            box-shadow: var(--shadow-lg), 0 8px 30px rgba(0,105,92,0.4);
+            transform: translateY(-2px);
+        }
+        /* Ripple effect handled by JS */
+
+        /* ==================== RESULT OVERLAY (Fullscreen) ==================== */
+        #resultOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 2000;
+            background: var(--bg);
+            background: rgba(237,241,245,0.95);
+            backdrop-filter: blur(20px);
+            display: flex;
+            flex-direction: column;
+            transform: translateY(105%);
+            transition: transform 0.45s cubic-bezier(0.2, 0.0, 0.0, 1.0);
+            pointer-events: none;
+            overflow: hidden;
+            border-top-left-radius: 28px;
+            border-top-right-radius: 28px;
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.15);
+        }
+        #resultOverlay.visible {
+            transform: translateY(0);
+            pointer-events: all;
+        }
+        #resultOverlay .result-app-bar {
+            background: var(--primary-dark);
+            background: linear-gradient(135deg, #004D40, #00695C);
+            color: #fff;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: var(--app-bar-height);
+            flex-shrink: 0;
+            box-shadow: var(--shadow-md);
+            z-index: 2;
+            border-top-left-radius: 28px;
+            border-top-right-radius: 28px;
+        }
+        #resultOverlay .result-back-btn {
+            background: rgba(255, 255, 255, 0.18);
+            border: none;
+            color: #fff;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.25s;
+            font-family: var(--font);
+            line-height: 1;
+            backdrop-filter: blur(4px);
+        }
+        #resultOverlay .result-back-btn:active {
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(0.9);
+        }
+        #resultOverlay .result-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: -0.2px;
+        }
+        #resultOverlay .result-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 14px 30px;
+            -webkit-overflow-scrolling: touch;
+        }
+        #resultOverlay .result-scroll .result-box {
+            background: #fff;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(16px);
+            border-radius: var(--radius-lg);
+            padding: 20px 18px;
+            margin-bottom: 14px;
+            box-shadow: var(--glass-shadow);
+            border: var(--glass-border);
+        }
+        #resultOverlay .result-scroll .result-box h3 {
+            color: var(--primary-dark);
+            margin-bottom: 14px;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+        #resultOverlay .diagnosis-list {
+            list-style: none;
+            padding: 0;
+        }
+        #resultOverlay .diagnosis-list li {
+            background: rgba(249,252,251,0.8);
+            margin: 8px 0;
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border: 1px solid #e0e8e5;
+            transition: all 0.25s;
+            backdrop-filter: blur(4px);
+        }
+        #resultOverlay .diagnosis-list li:hover {
+            background: #e8f5f3;
+            transform: translateX(4px);
+            box-shadow: var(--shadow-sm);
+        }
+        #resultOverlay .diag-rank {
+            background: var(--primary);
+            background: linear-gradient(135deg, #00695C, #00897B);
+            color: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            box-shadow: 0 2px 10px rgba(0,105,92,0.3);
+        }
+        #resultOverlay .note {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 10px;
+            font-style: italic;
+            background: #fffdf5;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid #f0e6c0;
+        }
+        #resultOverlay .summary-box {
+            background: #fff;
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(16px);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            box-shadow: var(--glass-shadow);
+            border: 1.5px solid #f0d78c;
+        }
+        #resultOverlay .summary-box h3 {
+            color: #5c4700;
+            margin-bottom: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        #resultOverlay .summary-box pre {
+            white-space: pre-wrap;
+            background: #fffef9;
+            padding: 14px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font);
+            font-size: 0.88rem;
+            line-height: 2;
+            max-height: 250px;
+            overflow-y: auto;
+            border: 1px solid #e8dba0;
+            color: var(--on-surface);
+        }
+        #resultOverlay .btn-copy {
+            background: var(--primary);
+            background: linear-gradient(135deg, #00695C, #00897B);
+            color: #fff;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 24px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s;
+            font-family: var(--font);
+            box-shadow: var(--shadow-sm);
+        }
+        #resultOverlay .btn-copy:active {
+            transform: scale(0.95);
+            background: var(--primary-dark);
+        }
+        #resultOverlay .copy-feedback {
+            display: inline-block;
+            margin-right: 10px;
+            color: var(--success);
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.85rem;
+            background: #e8f5e9;
+            padding: 4px 12px;
+            border-radius: 16px;
+        }
+        #resultOverlay .copy-feedback.show {
+            opacity: 1;
+        }
+
+        /* ==================== ORIGINAL RESULT CONTAINER (hidden behind overlay) ==================== */
+        #resultContainer {
+            display: none;
+        }
+        #resultContainer.shown-inline {
+            display: block;
+            margin-top: 14px;
+        }
+
+        .result-box {
+            background: #fff;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            border: var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+        .diagnosis-list {
+            list-style: none;
+            padding: 0;
+        }
+        .diagnosis-list li {
+            background: #f9fcfb;
+            margin: 8px 0;
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border: 1px solid #e0e8e5;
+            transition: all 0.2s;
+        }
+        .diagnosis-list li:hover {
+            background: #e8f5f3;
+            transform: translateX(2px);
+        }
+        .diag-rank {
+            background: var(--primary);
+            color: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+        .note {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 10px;
+            font-style: italic;
+            background: #fffdf5;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid #f0e6c0;
+        }
+        .summary-box {
+            background: #fff;
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            box-shadow: var(--shadow-sm);
+            border: 1.5px solid #f0d78c;
+            margin-top: 14px;
+        }
+        .btn-copy {
+            background: var(--primary);
+            background: linear-gradient(135deg, #00695C, #00897B);
+            color: #fff;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 24px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s;
+            font-family: var(--font);
+            box-shadow: var(--shadow-sm);
+        }
+        .btn-copy:active {
+            transform: scale(0.95);
+            background: var(--primary-dark);
+        }
+        .copy-feedback {
+            display: inline-block;
+            margin-right: 10px;
+            color: var(--success);
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.85rem;
+            background: #e8f5e9;
+            padding: 4px 12px;
+            border-radius: 16px;
+        }
+        .copy-feedback.show {
+            opacity: 1;
+        }
+        pre {
+            white-space: pre-wrap;
+            background: #fffef9 !important;
+            padding: 14px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font);
+            font-size: 0.88rem;
+            line-height: 2;
+            max-height: 250px;
+            overflow-y: auto;
+            border: 1px solid #e8dba0;
+        }
+
+        /* ==================== HISTORY SCREEN ==================== */
+        #historyScreen {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+        }
+        #historyScreen.visible {
+            display: flex;
+        }
+        #historyScreen .history-empty {
+            text-align: center;
+            padding: 50px 20px;
+            color: #888;
+            font-size: 1rem;
+            background: #fff;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--glass-shadow);
+            border: var(--glass-border);
+        }
+        #historyScreen .history-empty .empty-icon {
+            font-size: 56px;
+            display: block;
+            margin-bottom: 12px;
+            opacity: 0.7;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%,100%{ transform: translateY(0); }
+            50%{ transform: translateY(-8px); }
+        }
+        .history-card {
+            background: #fff;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius-lg);
+            padding: 14px 16px;
+            box-shadow: var(--glass-shadow);
+            cursor: pointer;
+            transition: all 0.25s;
+            border: var(--glass-border);
+            position: relative;
+            overflow: hidden;
+        }
+        .history-card::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--primary-light);
+            border-radius: 0 4px 4px 0;
+            transform: scaleY(0);
+            transition: transform 0.3s;
+        }
+        .history-card:hover::before {
+            transform: scaleY(1);
+        }
+        .history-card:active {
+            transform: scale(0.98);
+            background: #f9fcfb;
+            border-color: #c8e6e0;
+        }
+        .history-card .hc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .history-card .hc-name {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--on-surface);
+        }
+        .history-card .hc-date {
+            font-size: 0.78rem;
+            color: #888;
+            flex-shrink: 0;
+        }
+        .history-card .hc-cc {
+            font-size: 0.85rem;
+            color: var(--on-surface-variant);
+            margin-top: 4px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 100%;
+        }
+        .history-card .hc-diags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 6px;
+            margin-top: 8px;
+        }
+        .history-card .hc-diag-chip {
+            background: #e0f2f0;
+            color: var(--primary-dark);
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+            max-width: 180px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            border: 1px solid rgba(0,137,123,0.2);
+        }
+        .history-card .hc-delete {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: transparent;
+            border: none;
+            color: #c0392b;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 50%;
+            transition: all 0.2s;
+            opacity: 0.6;
+            z-index: 1;
+            font-family: var(--font);
+            line-height: 1;
+        }
+        .history-card .hc-delete:hover {
+            opacity: 1;
+            background: #fdecea;
+            transform: scale(1.1);
+        }
+        .history-card .hc-delete:active {
+            transform: scale(0.9);
+        }
+
+        /* ==================== BOTTOM NAVIGATION ==================== */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: var(--bottom-nav-height);
+            background: #fff;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(20px);
+            display: flex;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+        .bottom-nav .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            cursor: pointer;
+            transition: all 0.25s;
+            color: #888;
+            font-weight: 500;
+            font-size: 0.75rem;
+            border: none;
+            background: transparent;
+            font-family: var(--font);
+            -webkit-user-select: none;
+            user-select: none;
+            position: relative;
+            padding: 6px 4px;
+        }
+        .bottom-nav .nav-item:active {
+            background: rgba(0,137,123,0.05);
+        }
+        .bottom-nav .nav-item.active {
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .bottom-nav .nav-item .nav-icon {
+            font-size: 22px;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .bottom-nav .nav-item.active .nav-icon {
+            transform: translateY(-4px);
+            filter: drop-shadow(0 4px 6px rgba(0,105,92,0.3));
+        }
+        .bottom-nav .nav-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 36px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 0 0 3px 3px;
+            transition: transform 0.3s cubic-bezier(0.2, 0.0, 0.0, 1.0);
+        }
+        .bottom-nav .nav-item.active::before {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        /* ==================== TOAST NOTIFICATION ==================== */
+        .toast {
+            position: fixed;
+            bottom: calc(var(--bottom-nav-height) + 20px);
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #333;
+            color: #fff;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            z-index: 3000;
+            opacity: 0;
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+            white-space: nowrap;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 600px) {
+            .checkbox-grid {
+                grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+                gap: 6px 8px;
+            }
+            .branch-btn {
+                padding: 8px 13px;
+                font-size: 0.82rem;
+                gap: 4px;
+            }
+            .branch-btn-group {
+                gap: 5px;
+            }
+            .panel-content {
+                padding: 10px 12px 14px;
+            }
+            .panel-header {
+                padding: 12px 14px;
+                font-size: 0.92rem;
+            }
+            .row {
+                gap: 6px;
+            }
+            .col {
+                flex: 1 1 110px;
+                min-width: 90px;
+            }
+            .btn-primary {
+                font-size: 0.95rem;
+                padding: 13px 20px;
+            }
+            #resultOverlay .result-scroll {
+                padding: 10px 8px 24px;
+            }
+            .app-bar .app-bar-title {
+                font-size: 1rem;
+            }
+        }
+        @media (min-width: 601px) {
+            .main-container {
+                padding: 12px 20px 14px;
+            }
+            .checkbox-grid {
+                grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== SPLASH SCREEN ==================== -->
+    <div id="splashScreen">
+        <span class="splash-icon">🩺</span>
+        <span class="splash-title">شرح حال هوشمند ENT</span>
+        <span class="splash-subtitle">فیزیوپاتولوژی | نسخه اندروید</span>
+        <div class="splash-loader"></div>
+    </div>
+
+    <!-- ==================== TOP APP BAR ==================== -->
+    <header class="app-bar" id="appBar">
+        <span class="app-bar-icon">🧑‍⚕️</span>
+        <span class="app-bar-title">شرح حال هوشمند گوش، حلق و بینی</span>
+        <button class="theme-toggle-btn" id="themeToggle" title="تغییر حالت تاریک/روشن">🌙</button>
+    </header>
+
+    <!-- ==================== LIVE SYMPTOM COUNTER ==================== -->
+    <div id="liveCounter"><span class="counter-dot"></span> <span id="counterText">۰ علامت</span></div>
+
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <div class="main-container" id="mainContainer">
+
+        <!-- HOME SCREEN (all form panels) -->
+        <div id="homeScreen">
+            <!-- اطلاعات بیمار -->
+            <div class="panel" id="patientPanel">
+                <div class="panel-header" onclick="togglePanel('patientPanel')">📋 اطلاعات بیمار و شکایت اصلی</div>
+                <div class="panel-content">
+                    <div class="row">
+                        <div class="col"><label>تاریخ و ساعت</label><input type="text" id="timeDate" placeholder="مثال: ۱۴۰۳/۰۴/۱۵ - ۱۰:۳۰"></div>
+                        <div class="col"><label>شماره پرونده</label><input type="text" id="unitNo"></div>
+                        <div class="col"><label>نام</label><input type="text" id="name"></div>
+                        <div class="col"><label>سن</label><input type="text" id="age"></div>
+                        <div class="col"><label>جنسیت</label><select id="gender"><option value="">--</option><option value="male">مرد</option><option value="female">زن</option></select></div>
+                        <div class="col"><label>شغل</label><input type="text" id="job"></div>
+                    </div>
+                    <label>شکایت اصلی (CC)</label>
+                    <textarea id="cc" rows="2" placeholder="علت اصلی مراجعه را شرح دهید..."></textarea>
+                    <label>شرح حال بیماری (PI)</label>
+                    <textarea id="pi" rows="3" placeholder="جزئیات شروع، محل، مدت، کیفیت، عوامل تشدید و تخفیف..."></textarea>
+                    <div class="row">
+                        <div class="col"><label>شروع (از کی)</label><input type="text" id="since"></div>
+                        <div class="col"><label>محل (چپ/راست/دو طرفه)</label><input type="text" id="location"></div>
+                        <div class="col"><label>مدت</label><input type="text" id="duration"></div>
+                        <div class="col"><label>شخصیت درد</label><input type="text" id="character" placeholder="تیر کشنده / مبهم / ضربان‌دار / سوزشی..."></div>
+                    </div>
+                    <div class="row">
+                        <div class="col"><label>شدت درد (۰-۱۰)</label><input type="text" id="painSeverity" placeholder="مثلاً ۷ از ۱۰"></div>
+                        <div class="col"><label>عوامل تشدید</label><input type="text" id="aggravated"></div>
+                        <div class="col"><label>عوامل تسکین</label><input type="text" id="relieved"></div>
+                        <div class="col"><label>الگوی زمانی</label><select id="temporalPattern"><option value="">--</option><option value="continuous">مداوم</option><option value="intermittent">متناوب</option><option value="progressive">پیشرونده</option><option value="nocturnal">شبانه</option><option value="morning">صبحگاهی</option><option value="postprandial">بعد از غذا</option></select></div>
+                    </div>
+                    <div class="row">
+                        <div class="col"><label>آخرین بار</label><input type="text" id="lastTime"></div>
+                        <div class="col"><label>پیشرفت</label><input type="text" id="progression"></div>
+                        <div class="col"><label>قبلاً هم اینطور شده؟</label><input type="text" id="previous"></div>
+                        <div class="col"><label>فصل/روز/شب</label><input type="text" id="seasonTime"></div>
+                        <div class="col"><label>تکرار</label><input type="text" id="frequency"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- سوابق پزشکی -->
+            <div class="panel collapsed" id="pmhPanel">
+                <div class="panel-header" onclick="togglePanel('pmhPanel')">🏥 سوابق پزشکی، دارویی و اجتماعی</div>
+                <div class="panel-content">
+                    <div class="row">
+                        <div class="col"><label>بیماری‌های زمینه‌ای (PMH)</label><textarea id="pmh" rows="2" placeholder="آسم، فشارخون، دیابت، رینوسینوزیت مزمن، GERD..."></textarea></div>
+                        <div class="col"><label>سابقه جراحی (PSH)</label><textarea id="psh" rows="2" placeholder="لوزه، سینوس، تمپانوپلاستی، سپتوپلاستی..."></textarea></div>
+                    </div>
+                    <div class="row">
+                        <div class="col"><label>تروما / ضربه به سر و گردن</label><input type="text" id="trauma" placeholder="تصادف، سقوط، ضربه مستقیم..."></div>
+                        <div class="col"><label>سابقه آلرژی (AH)</label><input type="text" id="ah" placeholder="فصلی، غذایی، دارویی، حیوانات..."></div>
+                    </div>
+                    <div class="row">
+                        <div class="col"><label>سابقه دارویی (DH)</label><input type="text" id="dh" placeholder="داروهای فعلی و قبلی، آنتی‌بیوتیک، کورتیکواستروئید..."></div>
+                        <div class="col"><label>سابقه بستری (HH)</label><input type="text" id="hh"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col"><label>سابقه خانوادگی (FH)</label><input type="text" id="fh" placeholder="کم‌شنوایی، سرطان، بیماری منییر، آلرژی..."></div>
+                        <div class="col"><label>سابقه رادیوتراپی سر و گردن</label><input type="text" id="radiationHx"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col"><label>مصرف سیگار / دخانیات</label><select id="smoking"><option value="">--</option><option value="never">هرگز</option><option value="former">قبلاً مصرف می‌کرده</option><option value="current">مصرف فعلی</option><option value="passive">مواجهه غیرفعال</option></select></div>
+                        <div class="col"><label>مصرف الکل</label><select id="alcohol"><option value="">--</option><option value="never">هرگز</option><option value="occasional">گاه‌به‌گاه</option><option value="regular">منظم</option></select></div>
+                        <div class="col"><label>مصرف مواد مخدر / محرک</label><input type="text" id="substanceUse"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col"><label>شغل پرخطر (مواجهه با صدا، مواد شیمیایی)</label><input type="text" id="occupationalHazard"></div>
+                        <div class="col"><label>سابقه شنا / غواصی مکرر</label><input type="text" id="swimmingHx"></div>
+                        <div class="col"><label>مسافرت هوایی اخیر</label><input type="text" id="recentFlight"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROS و علائم -->
+            <div class="panel" id="rosPanel">
+                <div class="panel-header" onclick="togglePanel('rosPanel')">🔍 بررسی سیستم‌ها (ROS) - علائم بالینی</div>
+                <div class="panel-content">
+                    <h4 class="section-subtitle">🩺 علائم سیستمیک و عمومی</h4>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="headache"> سردرد</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="fever"> تب</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="chills"> لرز</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="weightLoss"> کاهش وزن</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="nightSweats"> عرق شبانه</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="morningHeadache"> سردرد صبحگاهی</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="morningFatigue"> کلافگی صبحگاهی</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="fatigue"> خستگی مزمن</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="malaise"> بیحالی عمومی</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="depression"> افسردگی</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="anxiety"> اضطراب</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="irritability"> تحریک‌پذیری</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="concentrationIssue"> اختلال تمرکز</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="nausea"> تهوع/استفراغ</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="heartburn"> سوزش سر دل</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="regurgitation"> برگشت اسید/غذا</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="dryMucosa"> خشکی مخاط/چشم</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="appetite"> تغییر اشتها</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="headNeckPain"> درد سر و گردن</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="facialPain"> درد صورت</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="sneezing"> عطسه</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="dyspnea"> تنگی نفس</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="bodyAche"> بدن درد</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="myalgia"> درد عضلانی</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="arthralgia"> درد مفصلی</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="weakness"> ضعف و بیحالی</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="skinRash"> بثورات پوستی</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="photophobia"> فتوفوبیا (حساسیت به نور)</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="phonophobia"> فونوفوبیا (حساسیت به صدا)</label>
+                        <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="visualAura"> اورای بینایی</label>
+                    </div>
+
+                    <div class="branch-btn-group" id="branchBtnGroup">
+                        <button class="branch-btn active" onclick="showBranch('ear')">👂 گوش</button>
+                        <button class="branch-btn" onclick="showBranch('throat')">🗣️ حلق و حنجره</button>
+                        <button class="branch-btn" onclick="showBranch('nose')">👃 بینی و سینوس</button>
+                        <button class="branch-btn" onclick="showBranch('oral')">🦷 دهان و فک</button>
+                        <button class="branch-btn" onclick="showBranch('neck')">🦴 سر و گردن</button>
+                    </div>
+
+                    <!-- بخش گوش -->
+                    <div id="earSection" class="branch-section visible">
+                        <h4>👂 علائم گوش و شنوایی</h4>
+                        <div class="checkbox-grid">
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="otalgia"> اوتالژی (گوش‌درد)</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="otorrhea"> اتوره (ترشح گوش)</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="earWax"> جرم گوش فراوان</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="hearingLoss"> کاهش شنوایی</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="balanceDisorder"> اختلال تعادل</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="vertigo"> سرگیجه واقعی (vertigo)</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="earItch"> خارش گوش</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="tinnitus"> وزوز گوش</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="pulsatileTinnitus"> وزوز ضربان‌دار</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="earFullness"> احساس پری گوش</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="painOnTouch"> درد با لمس لاله گوش</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="hyperacusis"> حساسیت بیش از حد به صدا</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="autophony"> صدای تنفس خود در گوش</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="earBleeding"> خونریزی گوش</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="fluctuantHearing"> نوسان شنوایی</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="diplacusis"> دوباره‌شنوی</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="earEczema"> اگزمای گوش</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="earTraumaHistory"> سابقه ضربه به گوش</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="mastoidTenderness"> حساسیت پشت گوش</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="foreignBodyEar"> احساس جسم خارجی در گوش</label>
+                        </div>
+                    </div>
+
+                    <!-- بخش حلق -->
+                    <div id="throatSection" class="branch-section">
+                        <h4>🗣️ علائم حلق، حنجره و مری فوقانی</h4>
+                        <div class="checkbox-grid">
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="postNasalDrip"> ترشحات پشت حلق</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="soreThroat"> گلودرد</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="thyroidIssue"> مشکل تیروئید</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="dysphagia"> دیسفاژی (اشکال در بلع)</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="odynophagia"> اودینوفاژی (بلع دردناک)</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="hoarseness"> گرفتگی صدا</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="voiceFatigue"> خستگی زودرس صدا</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="pitchChange"> تغییر زیر و بمی صدا</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="cough"> سرفه</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="throatItch"> خارش گلو</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="throatClearing"> صاف کردن مکرر گلو</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="globus"> احساس توده در گلو (globus)</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="throatDryness"> خشکی گلو</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="burningThroat"> سوزش گلو</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="sputum"> خلط</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="hemoptysis"> هموپتیزی (خلط خونی)</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="halitosis"> هالیتوزیس (بوی بد دهان)</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="snoring"> خر و پف</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="apnea"> وقفه تنفسی خواب</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="stridor"> استریدور</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="drooling"> آبریزش دهان</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="trismus"> تریسموس (قفل شدن فک)</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="tonsilEnlargement"> بزرگی لوزه‌ها</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="whitePatchesTonsil"> لکه‌های سفید روی لوزه</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="throatSwelling"> تورم گلو</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="foreignBodyThroat"> احساس جسم خارجی در گلو</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="muffledVoice"> صدای خفه (muffled voice)</label>
+                        </div>
+                    </div>
+
+                    <!-- بخش بینی -->
+                    <div id="noseSection" class="branch-section">
+                        <h4>👃 علائم بینی و سینوس‌های پارانازال</h4>
+                        <div class="checkbox-grid">
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="nasalRegurgitation"> پریدن غذا به بینی</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="hypernasalSpeech"> صحبت تودماغی</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="hyponasalSpeech"> صدای گرفته از بینی</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="mouthBreathing"> تنفس دهانی</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="sleepMouthOpen"> خواب با دهان باز</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="epistaxis"> اپیستاکسی (خونریزی بینی)</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="nasalItch"> خارش بینی</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="rhinorrhea"> آبریزش بینی</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="purulentRhinorrhea"> ترشح چرکی بینی</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="coloredNasalDischarge"> ترشح رنگی بینی</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="frequentCold"> سرماخوردگی مکرر</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="nasalCongestion"> گرفتگی بینی</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="unilateralNasalObstruction"> گرفتگی یکطرفه بینی</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="hyposmia"> کاهش بویایی</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="anosmia"> از دست دادن کامل بویایی</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="cacosmia"> بوی بد استنشاقی</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="ageusia"> اختلال چشایی</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="facialFullness"> احساس پری صورت</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="facialTenderness"> حساسیت لمس صورت</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="periorbitalEdema"> ادم دور چشم</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="sneezingParoxysms"> عطسه‌های حمله‌ای</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="nasalFracture"> شکستگی بینی</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="foreignBodyNose"> احساس جسم خارجی در بینی</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="saltyTaste"> طعم شور در دهان</label>
+                        </div>
+                    </div>
+
+                    <!-- بخش دهان و فک -->
+                    <div id="oralSection" class="branch-section">
+                        <h4>🦷 علائم دهان، فک و غدد بزاقی</h4>
+                        <div class="checkbox-grid">
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="jawPain"> درد فک</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="jawClicking"> کلیک/صدا دادن فک</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="dentalPain"> دندان‌درد</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="toothSensitivity"> حساسیت دندانی</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="oralUlcer"> زخم دهانی</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="dryMouth"> خشکی دهان</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="burningMouth"> سوزش دهان</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="tonguePain"> درد زبان</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="gumBleeding"> خونریزی لثه</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="whitePatchesOral"> لکه‌های سفید دهانی</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="tasteDisturbance"> اختلال چشایی</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="salivaryGlandSwelling"> تورم غدد بزاقی</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="lipSwelling"> تورم لب</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="tongueSwelling"> تورم زبان</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="cottonMouth"> احساس پنبه در دهان</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="painWithEating"> درد هنگام غذا خوردن</label>
+                        </div>
+                    </div>
+
+                    <!-- بخش سر و گردن -->
+                    <div id="neckSection" class="branch-section">
+                        <h4>🦴 علائم سر، گردن و اعصاب کرانیال</h4>
+                        <div class="checkbox-grid">
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="neckMass"> توده گردنی</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="cervicalLymphadenopathy"> لنفادنوپاتی گردنی</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="thyroidSwelling"> تورم تیروئید / گواتر</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="neckStiffness"> خشکی / سفتی گردن</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="neckPain"> گردن‌درد</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="carotidynia"> درد در مسیر کاروتید</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="facialParalysis"> فلج / ضعف صورت</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="facialNumbness"> بی‌حسی صورت</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="torticollis"> تورتیکولی (کجی گردن)</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="scalpTenderness"> حساسیت پوست سر</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="earPainReferred"> گوش‌درد ارجاعی</label>
+                            <label class="checkbox-item"><input type="checkbox" class="symptom" data-id="lacrimation"> اشک‌ریزش غیرطبیعی</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بخش معاینه بالینی گزارش شده -->
+            <div class="panel collapsed" id="examPanel">
+                <div class="panel-header" onclick="togglePanel('examPanel')">🩺 یافته‌های بالینی گزارش‌شده (اختیاری)</div>
+                <div class="panel-content">
+                    <div class="row">
+                        <div class="col"><label>وضعیت پرده تمپان (اتوسکوپی)</label><input type="text" id="tmStatus" placeholder="برآمده، قرمز، مات، پرفوره..."></div>
+                        <div class="col"><label>وضعیت مخاط بینی</label><input type="text" id="nasalMucosa" placeholder="پرخون، رنگ‌پریده، پولیپویید..."></div>
+                        <div class="col"><label>وضعیت لوزه‌ها</label><input type="text" id="tonsilStatus" placeholder="گرید ۱-۴، اریتماتو، اگزودا..."></div>
+                    </div>
+                    <div class="row">
+                        <div class="col"><label>وضعیت تارهای صوتی (در صورت مشاهده)</label><input type="text" id="vocalCordStatus" placeholder="ندول، پولیپ، اریتم، فلج..."></div>
+                        <div class="col"><label>تست وبر / رینه</label><input type="text" id="tuningFork" placeholder="وبر به راست، رینه مثبت..."></div>
+                        <div class="col"><label>انحراف تیغه بینی (در صورت اطلاع)</label><input type="text" id="septalDeviationExam" placeholder="مشاهده شده / گزارش نشده"></div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-primary" id="analyzeBtn" onclick="generateDiagnosis()">🧠 تحلیل و مشاهده تشخیص‌های افتراقی</button>
+
+            <!-- نتیجه (نمایش درون‌خطی - پشتیبان) -->
+            <div id="resultContainer">
+                <div class="result-box">
+                    <h3 style="color:#1a4d34;margin-bottom:16px;font-weight:700;">📋 تشخیص‌های افتراقی پیشنهادی</h3>
+                    <ul id="diagnosisList" class="diagnosis-list"></ul>
+                    <p class="note">⚠️ این فهرست صرفاً جهت آموزش و کمک به استدلال بالینی است و معاینه فیزیکی و قضاوت پزشک را جایگزین نمی‌کند. تشخیص‌ها بر اساس علائم انتخاب‌شده اولویت‌بندی شده‌اند.</p>
+                </div>
+                <div class="summary-box" id="summarySection">
+                    <h3 style="color:#5c4700;margin-bottom:14px;font-weight:700;">📝 خلاصه اطلاعات وارد شده (کلمات کلیدی)</h3>
+                    <pre id="summaryText" style="white-space:pre-wrap;background:#fff;padding:18px;border-radius:16px;font-family:'Vazirmatn',monospace;font-size:0.95rem;line-height:2.1;max-height:320px;overflow-y:auto;border:1px solid #e6d395;box-shadow:inset 0 2px 8px rgba(0,0,0,0.03);"></pre>
+                    <button class="btn-copy" onclick="copySummary()">📋 کپی در کلیپ‌بورد</button>
+                    <span id="copyFeedback" class="copy-feedback">✅ کپی شد!</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- HISTORY SCREEN -->
+        <div id="historyScreen">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:4px;">
+                <h3 style="font-weight:700;color:var(--on-surface);font-size:1.1rem;">📋 شرح حال‌های ذخیره‌شده</h3>
+                <button onclick="clearAllHistory()" style="background:#fce4e4;color:#c0392b;border:none;padding:7px 14px;border-radius:20px;font-weight:600;cursor:pointer;font-family:var(--font);font-size:0.8rem;transition:all 0.2s;">🗑️ حذف همه</button>
+            </div>
+            <div id="historyList" style="display:flex;flex-direction:column;gap:10px;">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== RESULT OVERLAY (Fullscreen) ==================== -->
+    <div id="resultOverlay">
+        <div class="result-app-bar">
+            <button class="result-back-btn" onclick="closeResultOverlay()" aria-label="بازگشت">←</button>
+            <span class="result-title">📋 تشخیص‌های افتراقی</span>
+        </div>
+        <div class="result-scroll">
+            <div class="result-box" id="overlayResultBox">
+                <h3>📋 تشخیص‌های افتراقی پیشنهادی</h3>
+                <ul id="overlayDiagnosisList" class="diagnosis-list"></ul>
+                <p class="note">⚠️ این فهرست صرفاً جهت آموزش و کمک به استدلال بالینی است و معاینه فیزیکی و قضاوت پزشک را جایگزین نمی‌کند.</p>
+            </div>
+            <div class="summary-box" id="overlaySummarySection">
+                <h3>📝 خلاصه اطلاعات وارد شده</h3>
+                <pre id="overlaySummaryText"></pre>
+                <button class="btn-copy" onclick="copyOverlaySummary()">📋 کپی در کلیپ‌بورد</button>
+                <span id="overlayCopyFeedback" class="copy-feedback">✅ کپی شد!</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== BOTTOM NAVIGATION ==================== -->
+    <nav class="bottom-nav" id="bottomNav">
+        <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
+            <span class="nav-icon">🏠</span>
+            <span>خانه</span>
+        </button>
+        <button class="nav-item" data-tab="history" onclick="switchTab('history')">
+            <span class="nav-icon">📋</span>
+            <span>شرح حال‌های قبلی</span>
+        </button>
+    </nav>
+
+    <!-- Toast for copy feedback etc -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Canvas for animated particles background -->
+    <canvas id="particlesCanvas"></canvas>
+
+    <script>
+        // ==================== CANVAS PARTICLES ====================
+        (function() {
+            const canvas = document.getElementById('particlesCanvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let animationId;
+            const maxParticles = 50;
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class Particle {
+                constructor() {
+                    this.reset();
+                }
+                reset() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.radius = Math.random() * 2.5 + 1;
+                    this.speedX = (Math.random() - 0.5) * 0.4;
+                    this.speedY = (Math.random() - 0.5) * 0.4;
+                    this.opacity = Math.random() * 0.5 + 0.2;
+                    this.color = `rgba(0, 137, 123, ${this.opacity})`;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    if (this.x < -10 || this.x > canvas.width + 10 || this.y < -10 || this.y > canvas.height + 10) {
+                        this.reset();
+                        this.x = Math.random() * canvas.width;
+                        this.y = Math.random() * canvas.height;
+                    }
+                }
+                draw(ctx) {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                }
+            }
+
+            function initParticles(count) {
+                particles = [];
+                for (let i = 0; i < count; i++) {
+                    particles.push(new Particle());
+                }
+            }
+            initParticles(maxParticles);
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw(ctx);
+                });
+                // Draw connections
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 120) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = `rgba(0, 137, 123, ${0.08 * (1 - dist/120)})`;
+                            ctx.lineWidth = 0.6;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                animationId = requestAnimationFrame(animate);
+            }
+            animate();
+
+            // Stop animation if tab hidden for performance
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    cancelAnimationFrame(animationId);
+                } else {
+                    animate();
+                }
+            });
+        })();
+
+        // ==================== DARK MODE TOGGLE ====================
+        (function() {
+            const toggleBtn = document.getElementById('themeToggle');
+            let isDark = false;
+            const darkStyles = {
+                bg: '#121418',
+                surface: '#1e2025',
+                surface2: '#262930',
+                onSurface: '#e2e3e7',
+                onSurfaceVariant: '#b0b3b8',
+                outline: '#3e4146',
+                glassBg: 'rgba(30,32,37,0.75)',
+                glassBorder: '1px solid rgba(255,255,255,0.08)',
+                textareaBg: 'rgba(38,41,48,0.8)',
+                chipBg: '#1c3b36',
+                chipColor: '#80cbc4',
+                noteBg: '#2b2818',
+                noteBorder: '#5c4e1f',
+                boxBg: 'rgba(30,32,37,0.8)',
+            };
+
+            toggleBtn.addEventListener('click', () => {
+                isDark = !isDark;
+                toggleBtn.textContent = isDark ? '☀️' : '🌙';
+                applyTheme(isDark);
+            });
+
+            function applyTheme(dark) {
+                const root = document.documentElement;
+                if (dark) {
+                    root.style.setProperty('--bg', darkStyles.bg);
+                    root.style.setProperty('--surface', darkStyles.surface);
+                    root.style.setProperty('--surface2', darkStyles.surface2);
+                    root.style.setProperty('--on-surface', darkStyles.onSurface);
+                    root.style.setProperty('--on-surface-variant', darkStyles.onSurfaceVariant);
+                    root.style.setProperty('--outline', darkStyles.outline);
+                    root.style.setProperty('--glass-bg', darkStyles.glassBg);
+                    root.style.setProperty('--glass-border', darkStyles.glassBorder);
+                    document.body.style.color = darkStyles.onSurface;
+                    document.querySelectorAll('input, textarea, select').forEach(el => {
+                        el.style.background = darkStyles.textareaBg;
+                        el.style.color = darkStyles.onSurface;
+                        el.style.borderColor = darkStyles.outline;
+                    });
+                    document.querySelectorAll('.checkbox-item').forEach(el => {
+                        if (!el.querySelector('input:checked')) {
+                            el.style.background = darkStyles.textareaBg;
+                        }
+                    });
+                    document.querySelectorAll('.hc-diag-chip').forEach(el => {
+                        el.style.background = darkStyles.chipBg;
+                        el.style.color = darkStyles.chipColor;
+                    });
+                    document.querySelectorAll('.note').forEach(el => {
+                        el.style.background = darkStyles.noteBg;
+                        el.style.borderColor = darkStyles.noteBorder;
+                    });
+                    document.querySelectorAll('.result-box, .summary-box, .history-card, .panel').forEach(el => {
+                        el.style.background = darkStyles.boxBg;
+                    });
+                } else {
+                    root.style.setProperty('--bg', '#EDF1F5');
+                    root.style.setProperty('--surface', '#FFFFFF');
+                    root.style.setProperty('--surface2', '#F8FAFB');
+                    root.style.setProperty('--on-surface', '#1A1C1E');
+                    root.style.setProperty('--on-surface-variant', '#44474E');
+                    root.style.setProperty('--outline', '#C4C7CC');
+                    root.style.setProperty('--glass-bg', 'rgba(255,255,255,0.7)');
+                    root.style.setProperty('--glass-border', '1px solid rgba(255,255,255,0.5)');
+                    document.body.style.color = '';
+                    document.querySelectorAll('input, textarea, select').forEach(el => {
+                        el.style.background = '';
+                        el.style.color = '';
+                        el.style.borderColor = '';
+                    });
+                    document.querySelectorAll('.checkbox-item').forEach(el => { el.style.background = ''; });
+                    document.querySelectorAll('.hc-diag-chip').forEach(el => { el.style.background = ''; el.style
+                            .color = ''; });
+                    document.querySelectorAll('.note').forEach(el => { el.style.background = ''; el.style
+                            .borderColor = ''; });
+                    document.querySelectorAll('.result-box, .summary-box, .history-card, .panel').forEach(el => { el
+                            .style.background = ''; });
+                }
+            }
+        })();
+
+        // ==================== LIVE SYMPTOM COUNTER ====================
+        (function() {
+            const counterEl = document.getElementById('liveCounter');
+            const counterText = document.getElementById('counterText');
+
+            function updateCounter() {
+                const count = document.querySelectorAll('.symptom:checked').length;
+                if (count > 0) {
+                    counterEl.classList.add('visible');
+                    counterText.textContent = `${count} علامت`;
+                } else {
+                    counterEl.classList.remove('visible');
+                }
+            }
+            document.addEventListener('change', (e) => {
+                if (e.target.classList.contains('symptom')) {
+                    updateCounter();
+                }
+            });
+            updateCounter();
+        })();
+
+        // ==================== SCROLL EFFECT ON APP BAR ====================
+        (function() {
+            const appBar = document.getElementById('appBar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    appBar.classList.add('scrolled');
+                } else {
+                    appBar.classList.remove('scrolled');
+                }
+            });
+        })();
+
+        // ==================== TOAST NOTIFICATION ====================
+        function showToast(message, duration = 2000) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, duration);
+        }
+
+        // ==================== RIPPLE EFFECT ON BUTTONS ====================
+        document.addEventListener('click', function(e) {
+            const btn = e.target.closest('.btn-primary, .btn-copy');
+            if (!btn) return;
+            const ripple = document.createElement('span');
+            const rect = btn.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+            ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+            ripple.style.position = 'absolute';
+            ripple.style.borderRadius = '50%';
+            ripple.style.background = 'rgba(255,255,255,0.4)';
+            ripple.style.transform = 'scale(0)';
+            ripple.style.animation = 'ripple 0.6s ease-out';
+            ripple.style.pointerEvents = 'none';
+            btn.style.position = 'relative';
+            btn.style.overflow = 'hidden';
+            btn.appendChild(ripple);
+            ripple.addEventListener('animationend', () => ripple.remove());
+        });
+
+        // Add ripple keyframes dynamically
+        const rippleStyle = document.createElement('style');
+        rippleStyle.textContent = `
+            @keyframes ripple {
+                to { transform: scale(4); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(rippleStyle);
+
+        // ==================== BRANCH BTN DRAG SCROLL ====================
+        (function() {
+            const slider = document.getElementById('branchBtnGroup');
+            if (!slider) return;
+            let isDown = false,
+                startX, scrollLeft;
+            slider.addEventListener('mousedown', (e) => {
+                isDown = true;
+                slider.style.cursor = 'grabbing';
+                startX = e.pageX - slider.offsetLeft;
+                scrollLeft = slider.scrollLeft;
+            });
+            slider.addEventListener('mouseleave', () => { isDown = false;
+                slider.style.cursor = 'grab'; });
+            slider.addEventListener('mouseup', () => { isDown = false;
+                slider.style.cursor = 'grab'; });
+            slider.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - slider.offsetLeft;
+                const walk = (x - startX) * 2;
+                slider.scrollLeft = scrollLeft - walk;
+            });
+        })();
+
+        // ==================== SPLASH SCREEN ====================
+        (function() {
+            const splash = document.getElementById('splashScreen');
+            if (splash) {
+                setTimeout(() => {
+                    splash.classList.add('hidden');
+                }, 1800);
+            }
+        })();
+
+        // ==================== SCREEN / TAB MANAGEMENT ====================
+        let currentTab = 'home';
+        const homeScreen = document.getElementById('homeScreen');
+        const historyScreen = document.getElementById('historyScreen');
+        const bottomNav = document.getElementById('bottomNav');
+        const resultOverlay = document.getElementById('resultOverlay');
+        const mainContainer = document.getElementById('mainContainer');
+
+        function switchTab(tab) {
+            currentTab = tab;
+            const navItems = bottomNav.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            const activeNav = bottomNav.querySelector(`[data-tab="${tab}"]`);
+            if (activeNav) activeNav.classList.add('active');
+
+            if (tab === 'home') {
+                homeScreen.classList.remove('hidden');
+                historyScreen.classList.remove('visible');
+                document.getElementById('resultContainer').classList.remove('shown-inline');
+                document.getElementById('resultContainer').style.display = 'none';
+            } else if (tab === 'history') {
+                homeScreen.classList.add('hidden');
+                historyScreen.classList.add('visible');
+                document.getElementById('resultContainer').classList.remove('shown-inline');
+                document.getElementById('resultContainer').style.display = 'none';
+                renderHistoryList();
+            }
+            if (resultOverlay.classList.contains('visible')) {
+                closeResultOverlay();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function closeResultOverlay() {
+            resultOverlay.classList.remove('visible');
+            mainContainer.classList.remove('faded');
+            bottomNav.style.display = 'flex';
+            const overlayTitle = resultOverlay.querySelector('.result-title');
+            if (overlayTitle) {
+                overlayTitle.textContent = '📋 تشخیص‌های افتراقی';
+            }
+            if (currentTab === 'history') {
+                homeScreen.classList.add('hidden');
+                historyScreen.classList.add('visible');
+                renderHistoryList();
+            } else {
+                homeScreen.classList.remove('hidden');
+                historyScreen.classList.remove('visible');
+            }
+            document.getElementById('resultContainer').style.display = 'none';
+            document.getElementById('resultContainer').classList.remove('shown-inline');
+            document.body.style.overflow = '';
+        }
+
+        // ==================== PANEL TOGGLE ====================
+        function togglePanel(panelId) {
+            document.getElementById(panelId).classList.toggle('collapsed');
+        }
+
+        // ==================== BRANCH SWITCH ====================
+        function showBranch(branch) {
+            const sections = ['earSection', 'throatSection', 'noseSection', 'oralSection', 'neckSection'];
+            sections.forEach(id => document.getElementById(id).classList.remove('visible'));
+            document.querySelectorAll('.branch-btn').forEach(btn => btn.classList.remove('active'));
+
+            const branchMap = {
+                'ear': { section: 'earSection', btnIndex: 0 },
+                'throat': { section: 'throatSection', btnIndex: 1 },
+                'nose': { section: 'noseSection', btnIndex: 2 },
+                'oral': { section: 'oralSection', btnIndex: 3 },
+                'neck': { section: 'neckSection', btnIndex: 4 }
+            };
+
+            const target = branchMap[branch];
+            if (target) {
+                document.getElementById(target.section).classList.add('visible');
+                const allBtns = document.querySelectorAll('.branch-btn');
+                if (allBtns[target.btnIndex]) allBtns[target.btnIndex].classList.add('active');
+            }
+        }
+
+        // ==================== پایگاه دانش تشخیص‌ها ====================
+        const diagnosesDB = [
+            { name: 'اوتیت مدیای حاد (Acute Otitis Media)', required: ['otalgia'], optional: ['fever',
+                    'hearingLoss', 'otorrhea', 'earFullness', 'headache', 'malaise', 'irritability'
+                ], weight: 3 },
+            { name: 'اوتیت خارجی (Otitis Externa - Swimmer\'s Ear)', required: ['otalgia', 'painOnTouch'],
+                optional: ['otorrhea', 'earItch', 'hearingLoss', 'earFullness', 'earEczema'], weight: 3 },
+            { name: 'اوتیت مدیای مزمن چرکی (CSOM)', required: ['otorrhea'], optional: ['hearingLoss', 'otalgia',
+                    'tinnitus', 'earFullness'
+                ], weight: 2 },
+            { name: 'اوتیت مدیای سروز (Serous Otitis Media)', required: ['earFullness', 'hearingLoss'], optional: [
+                    'otalgia', 'tinnitus', 'autophony'
+                ], weight: 2 },
+            { name: 'کلستئاتوم (Cholesteatoma)', required: ['otorrhea', 'hearingLoss'], optional: ['otalgia',
+                    'earFullness', 'vertigo', 'tinnitus', 'facialParalysis', 'halitosis'
+                ], weight: 4 },
+            { name: 'بیماری منییر (Meniere\'s Disease)', required: ['vertigo', 'tinnitus', 'hearingLoss'],
+                optional: ['earFullness', 'nausea', 'fluctuantHearing', 'diplacusis', 'phonophobia'], weight: 5 },
+            { name: 'BPPV (سرگیجه وضعیتی خوش‌خیم)', required: ['vertigo'], optional: ['nausea', 'balanceDisorder'],
+                exclude: ['hearingLoss', 'tinnitus'], weight: 3 },
+            { name: 'نوریت وستیبولار (Vestibular Neuritis)', required: ['vertigo', 'nausea'], optional: [
+                    'balanceDisorder', 'malaise'
+                ], exclude: ['hearingLoss', 'tinnitus'], weight: 3 },
+            { name: 'لابیرنتیت (Labyrinthitis)', required: ['vertigo', 'hearingLoss'], optional: ['tinnitus',
+                    'nausea', 'fever', 'otalgia'
+                ], weight: 4 },
+            { name: 'کم شنوایی حسی‌عصبی ناگهانی (SSNHL)', required: ['hearingLoss'], optional: ['tinnitus',
+                    'earFullness', 'vertigo'
+                ], exclude: ['otalgia', 'otorrhea'], weight: 3 },
+            { name: 'اتواسکلروز (Otosclerosis)', required: ['hearingLoss'], optional: ['tinnitus', 'vertigo',
+                    'fluctuantHearing'
+                ], weight: 2 },
+            { name: 'پیرگوشی (Presbycusis)', required: ['hearingLoss'], optional: ['tinnitus', 'hyperacusis'],
+                weight: 1 },
+            { name: 'نوروم آکوستیک (Acoustic Neuroma)', required: ['hearingLoss', 'tinnitus'], optional: ['vertigo',
+                    'balanceDisorder', 'facialNumbness', 'headache'
+                ], weight: 5 },
+            { name: 'اختلال عملکرد شیپور استاش (ETD)', required: ['earFullness'], optional: ['hearingLoss',
+                    'autophony', 'otalgia', 'tinnitus'
+                ], weight: 2 },
+            { name: 'سندرم رمزی هانت (Ramsay Hunt)', required: ['otalgia', 'facialParalysis'], optional: [
+                    'hearingLoss', 'vertigo', 'tinnitus', 'earBleeding'
+                ], weight: 5 },
+            { name: 'میگرن وستیبولار (Vestibular Migraine)', required: ['vertigo', 'headache'], optional: [
+                    'photophobia', 'phonophobia', 'visualAura', 'nausea', 'tinnitus'
+                ], weight: 4 },
+            { name: 'نقص کانال فوقانی (Superior Canal Dehiscence)', required: ['vertigo', 'autophony'], optional: [
+                    'hearingLoss', 'earFullness', 'hyperacusis', 'tinnitus'
+                ], weight: 4 },
+            { name: 'ماستوئیدیت حاد (Acute Mastoiditis)', required: ['otalgia', 'fever', 'earFullness'],
+                optional: ['otorrhea', 'hearingLoss', 'headache', 'mastoidTenderness', 'earTraumaHistory'],
+            weight: 5 },
+            { name: 'پارگی تروماتیک پرده تمپان (Traumatic TM Perforation)', required: ['hearingLoss',
+                    'earTraumaHistory'
+                ], optional: ['otalgia', 'tinnitus', 'vertigo', 'earBleeding', 'earFullness'], weight: 4 },
+            { name: 'جسم خارجی گوش (Ear Foreign Body)', required: ['foreignBodyEar'], optional: ['otalgia',
+                    'hearingLoss', 'otorrhea', 'earFullness', 'irritability'
+                ], weight: 3 },
+            { name: 'پریکندریت لاله گوش (Perichondritis)', required: ['otalgia', 'earEczema'], optional: ['fever',
+                    'earFullness', 'earTraumaHistory', 'painOnTouch'
+                ], weight: 3 },
+            { name: 'فارنژیت/لوزه حاد (Acute Pharyngitis/Tonsillitis)', required: ['soreThroat', 'odynophagia'],
+                optional: ['fever', 'cough', 'headNeckPain', 'weakness', 'tonsilEnlargement',
+                    'whitePatchesTonsil', 'cervicalLymphadenopathy'
+                ], weight: 3 },
+            { name: 'آبسه پری لوزه (Peritonsillar Abscess)', required: ['soreThroat', 'odynophagia', 'trismus'],
+                optional: ['fever', 'drooling', 'muffledVoice', 'throatSwelling', 'cervicalLymphadenopathy',
+                    'unilateralNasalObstruction'
+                ], weight: 5 },
+            { name: 'اپی‌گلوتیت (Epiglottitis)', required: ['soreThroat', 'stridor', 'drooling'], optional: ['fever',
+                    'dysphagia', 'odynophagia', 'muffledVoice', 'dyspnea'
+                ], weight: 6 },
+            { name: 'لارنژیت حاد/مزمن (Laryngitis)', required: ['hoarseness'], optional: ['soreThroat', 'cough',
+                    'throatItch', 'voiceFatigue', 'throatDryness'
+                ], weight: 2 },
+            { name: 'ندول/پولیپ تار صوتی (Vocal Cord Nodule/Polyp)', required: ['hoarseness', 'voiceFatigue'],
+                optional: ['pitchChange', 'throatClearing', 'cough'], weight: 3 },
+            { name: 'ریفلاکس حنجره‌ای-حلقی (LPR)', required: ['globus', 'throatClearing'], optional: ['heartburn',
+                    'hoarseness', 'cough', 'postNasalDrip', 'dysphagia', 'burningThroat', 'regurgitation'
+                ], weight: 3 },
+            { name: 'GERD (رفلاکس معده-مری)', required: ['heartburn', 'regurgitation'], optional: ['throatClearing',
+                    'cough', 'hoarseness', 'dysphagia', 'globus', 'nausea'
+                ], weight: 3 },
+            { name: 'آپنه انسدادی خواب (OSA)', required: ['snoring', 'apnea'], optional: ['morningHeadache',
+                    'morningFatigue', 'mouthBreathing', 'sleepMouthOpen', 'fatigue', 'concentrationIssue'
+                ], weight: 4 },
+            { name: 'سندرم ایگل (Eagle Syndrome)', required: ['foreignBodyThroat', 'neckPain'], optional: [
+                    'dysphagia', 'otalgia', 'earPainReferred', 'headNeckPain'
+                ], weight: 3 },
+            { name: 'دیسفونی اسپاسمودیک (Spasmodic Dysphonia)', required: ['hoarseness'], optional: ['voiceFatigue',
+                    'pitchChange', 'anxiety', 'throatClearing'
+                ], weight: 2 },
+            { name: 'گلوبوس فارنژیوس (Globus Pharyngeus)', required: ['globus'], optional: ['throatClearing',
+                    'anxiety', 'heartburn'
+                ], exclude: ['dysphagia'], weight: 1 },
+            { name: 'لارنژیت آلرژیک (Allergic Laryngitis)', required: ['hoarseness', 'throatItch'], optional: [
+                    'cough', 'postNasalDrip', 'throatClearing', 'sneezing'
+                ], weight: 2 },
+            { name: 'آبسه رتروفارنژیال (Retropharyngeal Abscess - هشدار)', required: ['soreThroat', 'fever',
+                    'neckStiffness'
+                ], optional: ['dysphagia', 'odynophagia', 'stridor', 'drooling', 'cervicalLymphadenopathy'],
+                weight: 6 },
+            { name: 'نارسایی ولوفارنژیال (Velopharyngeal Insufficiency)', required: ['hypernasalSpeech',
+                    'nasalRegurgitation'
+                ], optional: ['mouthBreathing', 'hyponasalSpeech', 'voiceFatigue'], weight: 3 },
+            { name: 'رینیت آلرژیک (Allergic Rhinitis)', required: ['sneezing', 'nasalItch', 'rhinorrhea'],
+                optional: ['nasalCongestion', 'hyposmia', 'postNasalDrip', 'sneezingParoxysms', 'dryMucosa'],
+                weight: 3 },
+            { name: 'سینوزیت حاد/مزمن (Acute/Chronic Sinusitis)', required: ['purulentRhinorrhea',
+                    'nasalCongestion'
+                ], optional: ['facialFullness', 'facialTenderness', 'headache', 'fever', 'hyposmia', 'cough',
+                    'postNasalDrip', 'coloredNasalDischarge'
+                ], weight: 4 },
+            { name: 'رینوسینوزیت مزمن با پولیپ (CRSwNP)', required: ['nasalCongestion', 'hyposmia'], optional: [
+                    'rhinorrhea', 'facialFullness', 'anosmia', 'headache', 'snoring', 'hyponasalSpeech'
+                ], weight: 4 },
+            { name: 'سینوزیت قارچی آلرژیک (Allergic Fungal Sinusitis)', required: ['nasalCongestion',
+                    'purulentRhinorrhea'
+                ], optional: ['hyposmia', 'facialPain', 'headache', 'cacosmia', 'coloredNasalDischarge',
+                    'facialFullness'
+                ], weight: 4 },
+            { name: 'پولیپ بینی (Nasal Polyps)', required: ['nasalCongestion', 'hyposmia'], optional: ['rhinorrhea',
+                    'snoring', 'anosmia', 'mouthBreathing', 'hyponasalSpeech'
+                ], weight: 2 },
+            { name: 'اپیستاکسی ایدیوپاتیک (Idiopathic Epistaxis)', required: ['epistaxis'], optional: [
+                    'nasalCongestion', 'frequentCold', 'dryMucosa'
+                ], weight: 1 },
+            { name: 'نشت مایع مغزی-نخاعی (CSF Rhinorrhea)', required: ['rhinorrhea'], optional: ['headache',
+                    'saltyTaste', 'unilateralNasalObstruction', 'trauma'
+                ], weight: 5 },
+            { name: 'رینیت وازوموتور (Vasomotor Rhinitis)', required: ['rhinorrhea', 'nasalCongestion'],
+                optional: ['sneezing', 'postNasalDrip'], exclude: ['nasalItch'], weight: 2 },
+            { name: 'هیپرتروفی آدنوئید (Adenoid Hypertrophy)', required: ['mouthBreathing', 'snoring'], optional: [
+                    'sleepMouthOpen', 'hyponasalSpeech', 'frequentCold', 'apnea', 'postNasalDrip'
+                ], weight: 3 },
+            { name: 'تومور نازوفارنکس (Nasopharyngeal Carcinoma - هشدار)', required: ['cervicalLymphadenopathy'],
+                optional: ['unilateralNasalObstruction', 'epistaxis', 'hearingLoss', 'weightLoss',
+                    'nightSweats', 'headNeckPain'
+                ], weight: 5 },
+            { name: 'تومور حنجره (Laryngeal Tumor - هشدار)', required: ['hoarseness'], optional: ['weightLoss',
+                    'nightSweats', 'dysphagia', 'odynophagia', 'stridor', 'hemoptysis',
+                    'cervicalLymphadenopathy'
+                ], weight: 6 },
+            { name: 'تومور اوروفارنکس (Oropharyngeal Tumor - هشدار)', required: ['soreThroat', 'dysphagia'],
+                optional: ['weightLoss', 'nightSweats', 'odynophagia', 'cervicalLymphadenopathy',
+                    'foreignBodyThroat', 'earPainReferred'
+                ], weight: 6 },
+            { name: 'لنفوم گردنی (Cervical Lymphoma - هشدار)', required: ['cervicalLymphadenopathy',
+                'nightSweats'], optional: ['weightLoss', 'fever', 'fatigue', 'malaise'], weight: 6 },
+            { name: 'اختلال مفصل گیجگاهی-فکی (TMJ Disorder)', required: ['jawPain', 'jawClicking'], optional: [
+                    'earPainReferred', 'headache', 'trismus', 'dentalPain', 'neckPain'
+                ], weight: 3 },
+            { name: 'سیالادنیت (Sialadenitis)', required: ['salivaryGlandSwelling'], optional: ['painWithEating',
+                    'fever', 'dryMouth', 'jawPain'
+                ], weight: 3 },
+            { name: 'پاروتیت (Parotitis / Mumps)', required: ['salivaryGlandSwelling', 'fever'], optional: [
+                    'painWithEating', 'malaise', 'dryMouth', 'headache'
+                ], weight: 4 },
+            { name: 'کاندیدیاز دهانی (Oral Candidiasis)', required: ['whitePatchesOral'], optional: ['burningMouth',
+                    'dryMouth', 'tasteDisturbance', 'cottonMouth'
+                ], weight: 2 },
+            { name: 'آنژیوادم (Angioedema)', required: ['lipSwelling', 'tongueSwelling'], optional: [
+                    'throatSwelling', 'dyspnea', 'skinRash', 'dysphagia'
+                ], weight: 5 },
+            { name: 'ندول / گواتر تیروئید (Thyroid Nodule/Goiter)', required: ['thyroidSwelling'], optional: [
+                    'dysphagia', 'hoarseness', 'neckMass', 'dyspnea'
+                ], weight: 3 },
+            { name: 'فلج بل (Bell\'s Palsy)', required: ['facialParalysis'], optional: ['earPainReferred',
+                    'hyperacusis', 'tasteDisturbance', 'lacrimation'
+                ], weight: 4 },
+            { name: 'لنفادنیت گردنی (Cervical Lymphadenitis)', required: ['cervicalLymphadenopathy'], optional: [
+                    'fever', 'soreThroat', 'neckPain', 'malaise'
+                ], weight: 2 },
+        ];
+
+        function getCheckedSymptomIds() {
+            return Array.from(document.querySelectorAll('.symptom:checked')).map(cb => cb.dataset.id);
+        }
+
+        function getCheckedSymptomLabels() {
+            return Array.from(document.querySelectorAll('.symptom:checked'))
+                .map(cb => cb.parentNode.textContent.trim().replace(/\s+/g, ' '));
+        }
+
+        function generateDiagnosis() {
+            const active = getCheckedSymptomIds();
+            const results = [];
+
+            diagnosesDB.forEach(diag => {
+                const reqMet = diag.required.every(s => active.includes(s));
+                if (!reqMet) return;
+                if (diag.exclude && diag.exclude.some(s => active.includes(s))) return;
+                const optionalMatches = diag.optional ? diag.optional.filter(s => active.includes(s))
+                    .length : 0;
+                const score = diag.weight + optionalMatches;
+                results.push({ name: diag.name, score });
+            });
+
+            results.sort((a, b) => b.score - a.score);
+
+            const listEl = document.getElementById('diagnosisList');
+            listEl.innerHTML = '';
+            if (results.length === 0) {
+                listEl.innerHTML =
+                    '<li style="justify-content:center;">⚠️ با علائم انتخاب شده، تشخیص مشخصی یافت نشد. لطفاً علائم بیشتری وارد کنید یا ترکیب علائم را بررسی نمایید.</li>';
+            } else {
+                const topResults = results.slice(0, 15);
+                topResults.forEach((res, idx) => {
+                    const li = document.createElement('li');
+                    const severityBadge = res.score >= 7 ? ' 🔴' : res.score >= 5 ? ' 🟠' : res.score >= 3 ?
+                        ' 🟡' : ' 🟢';
+                    li.innerHTML =
+                        `<span class="diag-rank">${idx+1}</span> ${res.name}<span style="margin-right:auto;font-size:0.85rem;opacity:0.7;">امتیاز: ${res.score}${severityBadge}</span>`;
+                    listEl.appendChild(li);
+                });
+                if (results.length > 15) {
+                    const remainingLi = document.createElement('li');
+                    remainingLi.style.justifyContent = 'center';
+                    remainingLi.style.opacity = '0.7';
+                    remainingLi.textContent =
+                        `... و ${results.length - 15} تشخیص دیگر با اولویت پایین‌تر (امتیاز کمتر)`;
+                    listEl.appendChild(remainingLi);
+                }
+            }
+            document.getElementById('resultContainer').style.display = 'block';
+            document.getElementById('resultContainer').classList.add('shown-inline');
+            generateSummaryText();
+
+            const overlayListEl = document.getElementById('overlayDiagnosisList');
+            overlayListEl.innerHTML = listEl.innerHTML;
+            document.getElementById('overlaySummaryText').textContent = document.getElementById('summaryText')
+                .textContent;
+
+            resultOverlay.classList.add('visible');
+            mainContainer.classList.add('faded');
+            bottomNav.style.display = 'none';
+            resultOverlay.scrollTop = 0;
+            const resultScroll = resultOverlay.querySelector('.result-scroll');
+            if (resultScroll) resultScroll.scrollTop = 0;
+            document.body.style.overflow = 'hidden';
+
+            saveToHistory(results.slice(0, 15));
+            showToast('✅ تحلیل با موفقیت انجام شد');
+        }
+
+        function generateSummaryText() {
+            const textFields = {
+                'تاریخ و ساعت': 'timeDate',
+                'شماره پرونده': 'unitNo',
+                'نام': 'name',
+                'سن': 'age',
+                'جنسیت': 'gender',
+                'شغل': 'job',
+                'شکایت اصلی': 'cc',
+                'شرح حال': 'pi',
+                'شروع': 'since',
+                'محل': 'location',
+                'مدت': 'duration',
+                'شخصیت درد': 'character',
+                'شدت درد': 'painSeverity',
+                'الگوی زمانی': 'temporalPattern',
+                'تشدید': 'aggravated',
+                'تسکین': 'relieved',
+                'آخرین بار': 'lastTime',
+                'پیشرفت': 'progression',
+                'قبلاً مشابه': 'previous',
+                'فصل/زمان': 'seasonTime',
+                'تکرار': 'frequency',
+                'PMH': 'pmh',
+                'PSH': 'psh',
+                'تروما': 'trauma',
+                'آلرژی': 'ah',
+                'داروها': 'dh',
+                'بستری': 'hh',
+                'خانوادگی': 'fh',
+                'رادیوتراپی': 'radiationHx',
+                'سیگار': 'smoking',
+                'الکل': 'alcohol',
+                'مواد مخدر': 'substanceUse',
+                'شغل پرخطر': 'occupationalHazard',
+                'شنا/غواصی': 'swimmingHx',
+                'مسافرت هوایی': 'recentFlight',
+                'پرده تمپان': 'tmStatus',
+                'مخاط بینی': 'nasalMucosa',
+                'وضعیت لوزه': 'tonsilStatus',
+                'تارهای صوتی': 'vocalCordStatus',
+                'تست دیاپازون': 'tuningFork',
+                'انحراف تیغه (گزارش)': 'septalDeviationExam',
+            };
+
+            let summary = '';
+            for (const [label, fieldId] of Object.entries(textFields)) {
+                const el = document.getElementById(fieldId);
+                if (!el) continue;
+                let val = '';
+                if (el.tagName === 'SELECT') {
+                    val = el.options[el.selectedIndex]?.textContent || '';
+                    if (val === '--') val = '';
+                } else {
+                    val = el.value.trim();
+                }
+                if (val !== '') {
+                    summary += `${label}: ${val}\n`;
+                }
+            }
+
+            const checkedLabels = getCheckedSymptomLabels();
+            if (checkedLabels.length > 0) {
+                summary += `\nعلائم مثبت (${checkedLabels.length} مورد): ${checkedLabels.join('، ')}\n`;
+            }
+
+            document.getElementById('summaryText').textContent = summary.trim() || 'هیچ اطلاعاتی وارد نشده است.';
+            document.getElementById('overlaySummaryText').textContent = document.getElementById('summaryText')
+                .textContent;
+        }
+
+        function copySummary() {
+            const text = document.getElementById('summaryText').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                const feedback = document.getElementById('copyFeedback');
+                feedback.classList.add('show');
+                setTimeout(() => feedback.classList.remove('show'), 2000);
+                showToast('📋 متن کپی شد');
+            }).catch(() => {
+                showToast('⚠️ کپی انجام نشد');
+            });
+        }
+
+        function copyOverlaySummary() {
+            const text = document.getElementById('overlaySummaryText').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                const feedback = document.getElementById('overlayCopyFeedback');
+                feedback.classList.add('show');
+                setTimeout(() => feedback.classList.remove('show'), 2000);
+                showToast('📋 متن کپی شد');
+            }).catch(() => {
+                showToast('⚠️ کپی انجام نشد');
+            });
+        }
+
+        // ==================== HISTORY MANAGEMENT ====================
+        const HISTORY_KEY = 'entHistoryCases';
+        const MAX_HISTORY = 50;
+
+        function getHistory() {
+            try {
+                const raw = localStorage.getItem(HISTORY_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveToHistory(topDiagnoses) {
+            const history = getHistory();
+            const entry = {
+                id: Date.now(),
+                date: document.getElementById('timeDate')?.value?.trim() || 'بدون تاریخ',
+                patientName: document.getElementById('name')?.value?.trim() || 'ناشناس',
+                unitNo: document.getElementById('unitNo')?.value?.trim() || '-',
+                age: document.getElementById('age')?.value?.trim() || '-',
+                gender: document.getElementById('gender')?.options[document.getElementById('gender')
+                    ?.selectedIndex]?.textContent || '-',
+                cc: document.getElementById('cc')?.value?.trim() || 'شرح حال ثبت نشده',
+                symptoms: getCheckedSymptomLabels(),
+                diagnoses: topDiagnoses.map(d => ({ name: d.name, score: d.score })),
+                summaryText: document.getElementById('summaryText')?.textContent || '',
+                timestamp: new Date().toISOString(),
+            };
+
+            history.unshift(entry);
+            if (history.length > MAX_HISTORY) history.length = MAX_HISTORY;
+            try {
+                localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+            } catch (e) {
+                history.length = Math.floor(MAX_HISTORY / 2);
+                try { localStorage.setItem(HISTORY_KEY, JSON.stringify(history)); } catch (e2) {}
+            }
+        }
+
+        function deleteHistoryItem(id) {
+            let history = getHistory();
+            history = history.filter(item => item.id !== id);
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+            renderHistoryList();
+            showToast('🗑️ شرح حال حذف شد');
+        }
+
+        function clearAllHistory() {
+            if (confirm('آیا از حذف تمام شرح حال‌های ذخیره‌شده اطمینان دارید؟ این عمل قابل بازگشت نیست.')) {
+                localStorage.removeItem(HISTORY_KEY);
+                renderHistoryList();
+                showToast('🗑️ تمام شرح حال‌ها حذف شدند');
+            }
+        }
+
+        function viewHistoryItem(id) {
+            const history = getHistory();
+            const item = history.find(h => h.id === id);
+            if (!item) return;
+
+            const overlayListEl = document.getElementById('overlayDiagnosisList');
+            overlayListEl.innerHTML = '';
+            if (item.diagnoses && item.diagnoses.length > 0) {
+                item.diagnoses.forEach((diag, idx) => {
+                    const li = document.createElement('li');
+                    const severityBadge = diag.score >= 7 ? ' 🔴' : diag.score >= 5 ? ' 🟠' : diag.score >=
+                        3 ? ' 🟡' : ' 🟢';
+                    li.innerHTML =
+                        `<span class="diag-rank">${idx+1}</span> ${diag.name}<span style="margin-right:auto;font-size:0.85rem;opacity:0.7;">امتیاز: ${diag.score}${severityBadge}</span>`;
+                    overlayListEl.appendChild(li);
+                });
+            } else {
+                overlayListEl.innerHTML =
+                    '<li style="justify-content:center;">⚠️ تشخیصی ثبت نشده است.</li>';
+            }
+            document.getElementById('overlaySummaryText').textContent = item.summaryText ||
+                'هیچ اطلاعاتی وارد نشده است.';
+
+            const overlayTitle = resultOverlay.querySelector('.result-title');
+            if (overlayTitle) {
+                overlayTitle.textContent = `📋 شرح حال: ${item.patientName} | ${item.date}`;
+            }
+
+            resultOverlay.classList.add('visible');
+            mainContainer.classList.add('faded');
+            bottomNav.style.display = 'none';
+            resultOverlay.scrollTop = 0;
+            const resultScroll = resultOverlay.querySelector('.result-scroll');
+            if (resultScroll) resultScroll.scrollTop = 0;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function renderHistoryList() {
+            const container = document.getElementById('historyList');
+            if (!container) return;
+            const history = getHistory();
+
+            if (history.length === 0) {
+                container.innerHTML = `
+                    <div class="history-empty">
+                        <span class="empty-icon">📭</span>
+                        <p>هنوز هیچ شرح حالی ذخیره نشده است.</p>
+                        <p style="font-size:0.8rem;color:#aaa;margin-top:4px;">پس از تحلیل و مشاهده تشخیص‌ها، شرح حال به‌طور خودکار ذخیره می‌شود.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = history.map(item => {
+                const diagChips = (item.diagnoses || []).slice(0, 4).map(d =>
+                    `<span class="hc-diag-chip">${d.name.length > 30 ? d.name.substring(0,28)+'...' : d.name}</span>`
+                ).join('');
+                const moreDiags = (item.diagnoses || []).length > 4 ?
+                    `<span class="hc-diag-chip" style="background:#f0f0f0;color:#666;">+${item.diagnoses.length - 4} بیشتر</span>` :
+                    '';
+                const ccShort = item.cc && item.cc.length > 60 ? item.cc.substring(0, 58) + '...' : (item.cc ||
+                    'بدون شرح حال');
+                return `
+                <div class="history-card" onclick="viewHistoryItem(${item.id})">
+                    <button class="hc-delete" onclick="event.stopPropagation();deleteHistoryItem(${item.id})" title="حذف">✕</button>
+                    <div class="hc-header">
+                        <span class="hc-name">${escapeHtml(item.patientName)} | ${escapeHtml(item.age)} سال</span>
+                        <span class="hc-date">${escapeHtml(item.date)}</span>
+                    </div>
+                    <div class="hc-cc" title="${escapeHtml(item.cc || '')}">📝 ${escapeHtml(ccShort)}</div>
+                    <div class="hc-diags">${diagChips}${moreDiags}</div>
+                </div>`;
+            }).join('');
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // Restore overlay title on close (override existing)
+        const origCloseResultOverlay = closeResultOverlay;
+        closeResultOverlay = function() {
+            origCloseResultOverlay();
+            document.body.style.overflow = '';
+        };
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('pmhPanel').classList.add('collapsed');
+            document.getElementById('examPanel').classList.add('collapsed');
+            homeScreen.classList.remove('hidden');
+            historyScreen.classList.remove('visible');
+            document.getElementById('resultContainer').style.display = 'none';
+            renderHistoryList();
+        });
+    </script>
+</body>
+</html>
